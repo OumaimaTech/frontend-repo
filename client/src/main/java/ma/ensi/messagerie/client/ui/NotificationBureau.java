@@ -43,6 +43,8 @@ public final class NotificationBureau {
 
     /** À appeler quand Veloce est au premier plan : ouvrir le support plus tard volerait le clavier. */
     public void preparer() {
+        // Dans le conteneur, l'ecran virtuel ne sait pas cacher la fenetre de support.
+        if (!Boolean.parseBoolean(System.getProperty("veloce.notifications", "true"))) return;
         if (support != null || !fenetre.isShowing()) return;
         support = new Stage(StageStyle.UTILITY);
         support.setOpacity(0);
